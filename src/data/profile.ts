@@ -223,6 +223,49 @@ export const projects: Project[] = [
     live: "https://sehat-git-main-mohammad-asefs-projects.vercel.app",
   },
   {
+    title: "PC Helper Pack — Four Small Windows Apps",
+    summary: "A translator, a Spotlight-style search, sticky notes and a system monitor that stay out of the way until you need them.",
+    problem:
+      "Everyday PC helpers are often heavy, need installing, or pull you out of the book, movie or work you're in.",
+    highlights: [
+      "Compact C# apps from about 45 KB to 390 KB each, with nothing to install",
+      "Open over your current window from a global shortcut, then wait quietly in the tray",
+      "Linguix: screen text recognition, speech practice, flashcards and a 125,000-word offline dictionary",
+      "Quick Finder: typo-tolerant search across folders, files, apps and Windows settings",
+      "Glass Notes and Pulse: desktop stickies with habit streaks, and live CPU, RAM, disk and network",
+    ],
+    stack: ["C#", ".NET Framework", "WPF", "Windows Forms", "Win32 API", "Windows OCR"],
+    status: "shipped",
+    year: "2026",
+    label: "Desktop suite",
+    apps: [
+      {
+        name: "Linguix",
+        summary: "Translator and English-learning helper",
+        repo: "https://github.com/MohAsef-Qayumi/linguix",
+        image: "/projects/pc-helper-pack/linguix.jpg",
+      },
+      {
+        name: "Quick Finder",
+        summary: "Spotlight-style search for Windows",
+        repo: "https://github.com/MohAsef-Qayumi/quick-finder",
+        image: "/projects/pc-helper-pack/quick-finder.jpg",
+      },
+      {
+        name: "Glass Notes",
+        summary: "Sticky notes and daily goals",
+        repo: "https://github.com/MohAsef-Qayumi/glass-notes",
+        image: "/projects/pc-helper-pack/glass-notes.jpg",
+      },
+      {
+        name: "Pulse",
+        summary: "Always-on-top system monitor",
+        repo: "https://github.com/MohAsef-Qayumi/pulse",
+        image: "/projects/pc-helper-pack/pulse.jpg",
+      },
+    ],
+  },
+  {
     title: "Bookstore Commerce",
     summary: "Full-stack e-commerce platform for an online bookstore.",
     problem:
