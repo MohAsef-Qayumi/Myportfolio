@@ -15,6 +15,9 @@ All copy — profile, experience, projects and skills — lives in [`src/data/pr
 To add a project, append an entry to `projects`; set `status: "in-progress"` while it's being built and add
 `repo` / `live` links once they're public.
 
+For a project made of several apps, list them in `apps`. Each one gets a card with a 16:9 screenshot from
+`public/projects` and a link to its source.
+
 ## Contact form
 
 `POST /api/contact` sends messages through [Resend](https://resend.com). Set these in `.env.local` (and in Vercel):
