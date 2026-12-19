@@ -5,21 +5,21 @@ import "./globals.css"
 import { ThemeProvider, themeScript } from "@/components/theme-provider"
 import { profile, projects } from "@/data/profile"
 
-const title = `${profile.name} — ${profile.role}`
+const title = `${profile.name} — ${profile.specialty}`
 const description =
-  "Explore Mohammad Asef Qayumi’s work in machine learning, AI translation and full-stack development, including Tarjuman, CardioSense, AsanBazar and Sehat."
+  "Mohammad Asef Qayumi builds AI translation tools, machine learning dashboards, full-stack web applications and Flutter apps for Android and iOS."
 const url = "https://www.mohammadasef.tech"
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: profile.role,
+  jobTitle: profile.specialty,
   url,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
   sameAs: Object.values(profile.socials),
-  knowsAbout: ["Machine learning", "Natural language processing", "Full-stack development"],
+  knowsAbout: ["Machine learning", "Natural language processing", "Full-stack web development", "Mobile app development", "Flutter"],
 }
 
 const portfolioSchema = {

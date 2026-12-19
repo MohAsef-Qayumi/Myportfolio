@@ -1,29 +1,25 @@
 import Image from "next/image"
-import { GraduationCap } from "lucide-react"
 import { Section } from "@/components/section"
-import { about, education, profile } from "@/data/profile"
+import { about, profile } from "@/data/profile"
 import { Skills } from "./skills"
 
 export function About() {
   return (
     <Section id="about" title="About me">
-      <div className="grid items-start gap-8 md:grid-cols-[28%_1fr] lg:grid-cols-[29%_1fr] lg:gap-16">
-        <Image src={profile.photo} alt={profile.name} width={800} height={1186}
-          sizes="(min-width: 768px) 350px, 244px"
-          className="aspect-[4/5] w-full max-w-[244px] rounded-2xl object-cover md:max-w-none" />
+      <div className="grid items-start gap-8 md:grid-cols-[32%_1fr] lg:gap-16">
+        <Image src={profile.photo} alt={profile.name} width={756} height={1344}
+          sizes="(min-width: 1200px) 392px, (min-width: 768px) 32vw, 300px"
+          className="aspect-square w-full max-w-[300px] rounded-2xl object-cover object-[50%_34%] md:max-w-none" />
         <div className="max-w-3xl">
-          {about.map((text, i) => (
-            <p key={text} className={i === 0 ? "text-xl leading-snug tracking-[-.03em] lg:text-2xl" : "mt-5 leading-relaxed text-muted"}>{text}</p>
-          ))}
-          {education.map(school => (
-            <div key={school.degree} className="mt-7 flex gap-4 border-t border-line pt-6">
-              <GraduationCap size={23} />
-              <div>
-                <h3 className="font-medium">{school.degree}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{school.school} · {school.period}</p>
+          <p className="text-xl leading-snug tracking-[-.03em] lg:text-2xl">{about.intro}</p>
+          <dl className="mt-7 divide-y divide-line border-t border-line">
+            {about.work.map(({ label, detail }) => (
+              <div key={label} className="grid gap-2 py-5 last:pb-0 lg:grid-cols-[170px_1fr] lg:gap-5">
+                <dt className="font-medium tracking-tight">{label}</dt>
+                <dd className="text-[15px] leading-relaxed text-muted">{detail}</dd>
               </div>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
       </div>
       <Skills />

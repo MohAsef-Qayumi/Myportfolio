@@ -2,15 +2,16 @@ export const profile = {
   name: "Mohammad Asef Qayumi",
   shortName: "Asef Qayumi",
   role: "AI/ML Engineer & Full-Stack Developer",
+  specialty: "AI/ML Engineer & Full-Stack Web and Mobile Developer",
   availability: "Available for work",
   tagline:
-    "I build tools that translate classical Arabic, compare machine learning models, and keep clinics running offline.",
+    "I build web and mobile apps with React, Next.js and Flutter. My AI tools help readers translate classical Arabic and developers compare machine learning models.",
   location: "Islamabad, Pakistan",
   hometown: "Herat, Afghanistan",
   email: "asef.qayumi0747@gmail.com",
   phone: "+93 747 684 440",
   resume: "/resume.pdf",
-  photo: "/poto4.jpg",
+  photo: "/asef-qayumi.jpg",
   socials: {
     github: "https://github.com/MohAsef-Qayumi",
     linkedin: "https://www.linkedin.com/in/mohammadasef-qayumi/",
@@ -18,10 +19,23 @@ export const profile = {
   },
 }
 
-export const about = [
-  "I’m Asef, a software developer from Herat, Afghanistan. I started out building websites for local businesses. These days I study artificial intelligence at NUST in Islamabad and work with clients and remote teams.",
-  "I often start with a small frustration. I want to look up an Arabic word without losing my place on the page. A receptionist needs to update a phone number while a doctor adds notes offline. Those details shaped how I built Tarjuman and Sehat.",
-]
+export const about = {
+  intro: "I’m Asef, an AI/ML engineer and full-stack developer based in Islamabad. I work with clients and remote teams to take products from database design to launch.",
+  work: [
+    {
+      label: "AI & machine learning",
+      detail: "Tarjuman translates classical Arabic into six languages. For CardioSense, I compared five classifiers on 13,722 records to see which missed the fewest positive cases.",
+    },
+    {
+      label: "Full-stack web",
+      detail: "For AsanBazar, I built a marketplace where people can search by province and district in English, Dari or Pashto.",
+    },
+    {
+      label: "Mobile",
+      detail: "I’ve delivered Android and iOS apps for healthcare and productivity clients using Flutter, Firebase Authentication, Firestore and push notifications.",
+    },
+  ],
+}
 
 export type Experience = {
   role: string
@@ -67,16 +81,7 @@ export const experience: Experience[] = [
   },
 ]
 
-export const education = [
-  {
-    degree: "BS Artificial Intelligence",
-    school: "National University of Sciences and Technology (NUST)",
-    location: "Islamabad, Pakistan",
-    period: "2024 — 2028",
-  },
-]
-
-export const categories = ["All", "AI/ML", "Full-stack", "Desktop"] as const
+export const categories = ["All", "AI/ML", "Full-stack", "Mobile", "Desktop"] as const
 export type Category = (typeof categories)[number]
 export type ProjectApp = {
   name: string
@@ -125,14 +130,14 @@ export const projects: Project[] = [
   {
     title: "AsanBazar",
     kind: "Client marketplace",
-    categories: ["Full-stack"],
+    categories: ["Full-stack", "Mobile"],
     cover: "marketplace",
-    summary: "A multilingual classifieds marketplace for Afghanistan, with local search by province and district.",
+    summary: "A web and mobile marketplace for Afghanistan with local listings in English, Dari and Pashto.",
     problem: "Buyers need to find listings close to home, and sellers need to post them in a language their neighbors read.",
     highlights: [
       "Buyers can filter 14 categories by province, district and subcategory, then save listings to their account.",
       "The interface supports English, Dari and Pashto, with right-to-left layouts for both local languages.",
-      "The installable web app supports push notifications. The mobile interface also supports dark mode.",
+      "The web app supports installation and push notifications. The mobile app includes dark mode.",
     ],
     stack: ["React", "Supabase", "Vite", "i18next", "Cloudflare"],
     year: "2026",
@@ -288,6 +293,6 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
   { group: "Backend", items: ["Node.js", "Express", "Java", "Spring", "REST APIs", "Stripe"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "Supabase", "Firestore", "IndexedDB"] },
-  { group: "Mobile & desktop", items: ["Flutter", "Dart", "Electron", "C#", "WPF"] },
+  { group: "Mobile & desktop", items: ["Flutter", "Dart", "Android", "iOS", "Electron", "C#", "WPF"] },
   { group: "Delivery & testing", items: ["GitHub Actions", "Vercel", "AWS", "Playwright", "Vitest"] },
 ]

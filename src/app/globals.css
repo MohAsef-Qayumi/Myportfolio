@@ -177,7 +177,7 @@
   .plot { aspect-ratio: 1.32; }
   .drag-hint { display: none; }
   .page-section { padding-block: 42px; }
-  .filters { gap: 3px; }
+  .filters { gap: 2px; }
 }
 @media (max-width: 359px) {
   .nav-actions .btn-primary { padding-inline: 8px; }
@@ -286,6 +286,9 @@
   .project-line { grid-template-columns: 1fr 1fr 1.4fr 24px; }
   .project-line svg { grid-area: auto; }
 }
-@media (max-width: 365px) {
-  .filters button { padding-inline: 9px; font-size: 12px; }
+@media (max-width: 440px) {
+  .filters button { padding-inline: clamp(5px, 2.1vw, 9px); font-size: 12.5px; }
+}
+@media (max-width: 360px) {
+  .filters button { padding-inline: 5px; font-size: 12px; }
 }

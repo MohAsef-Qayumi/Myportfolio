@@ -77,14 +77,15 @@ export function Projects() {
         <div className="relative p-6 sm:p-9">
           <button type="button" aria-label="Close project" className="icon-button absolute right-4 top-4 border border-line"
             onClick={() => dialog.current?.close()}><X size={18} /></button>
-          {selected && <ProjectDetail project={selected} />}
+          {selected && <ProjectDetail project={selected} mobileFirst={filter === "Mobile"} />}
         </div>
       </dialog>
     </Section>
   )
 }
 
-function ProjectDetail({ project }: { project: Project }) {
+function ProjectDetail({ project, mobileFirst }: { project: Project; mobileFirst: boolean }) {
+  const [mobile, setMobile] = useState(mobileFirst)
   return (
     <>
       <p className="eyebrow mr-12">{project.kind} · {project.year}</p>
@@ -96,13 +97,25 @@ function ProjectDetail({ project }: { project: Project }) {
       </div>
       {project.cover === "models" && <ModelComparison />}
       {project.images?.web && (
-        <div className="mt-6 flex items-start gap-3">
-          <Image src={project.images.web} alt={`${project.title} website`} width={1440} height={900} sizes="420px"
-            className="min-w-0 flex-1 rounded-lg border border-line" />
-          {project.images.mobile?.map((path, i) => (
-            <Image key={path} src={path} alt={`${project.title} mobile ${i === 0 ? "home" : "profile"}`}
-              width={720} height={1460} sizes="80px" className="w-[14%] rounded-lg border border-line" />
-          ))}
+        <div className="mt-6">
+          {project.images.mobile?.length && (
+            <div className="filters mb-4" role="group" aria-label="Screenshot view">
+              <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Website</button>
+              <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Mobile app</button>
+            </div>
+          )}
+          {mobile && project.images.mobile ? (
+            <div className="flex justify-center gap-3 rounded-xl border border-line bg-bg px-3 py-4 sm:gap-6">
+              {project.images.mobile.map((path, i) => (
+                <Image key={path} src={path} alt={`${project.title} mobile ${i === 0 ? "home" : "profile"}`}
+                  width={720} height={1460} sizes="(min-width: 520px) 200px, 38vw"
+                  className="w-[46%] max-w-[200px] rounded-xl border border-line" />
+              ))}
+            </div>
+          ) : (
+            <Image src={project.images.web} alt={`${project.title} website`} width={1440} height={900}
+              sizes="(min-width: 680px) 600px, 85vw" className="w-full rounded-xl border border-line" />
+          )}
         </div>
       )}
       <h4 className="mt-6 font-semibold tracking-tight">The problem</h4>
