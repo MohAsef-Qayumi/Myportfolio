@@ -14,6 +14,7 @@ export function Contact() {
   const [status, setStatus] = useState<Status>({ kind: "idle" })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (status.kind !== "sending") setStatus({ kind: "idle" })
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
@@ -41,12 +42,12 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" index="06" title="Contact">
+    <Section id="contact" title="Let’s talk">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Let&apos;s build something.</h2>
-          <p className="mt-4 max-w-sm text-muted">
-            Have a role, a project, or a problem worth solving? I usually reply within a day.
+          <p className="max-w-md text-2xl font-medium leading-snug tracking-tight sm:text-3xl">I’m open to remote roles and freelance projects.</p>
+          <p className="mt-4 max-w-md leading-relaxed text-muted">
+            Tell me what you’re working on and where you could use help. I usually reply within a day.
           </p>
 
           <dl className="mt-10 space-y-5 text-sm">
@@ -89,30 +90,31 @@ export function Contact() {
           </dl>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Name">
-              <input name="name" required autoComplete="name" value={form.name} onChange={handleChange} className="field" />
+        <form onSubmit={handleSubmit}>
+          <fieldset disabled={status.kind === "sending"} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Name">
+                <input name="name" maxLength={100} required autoComplete="name" value={form.name} onChange={handleChange} className="field" />
+              </Field>
+              <Field label="Email">
+                <input name="email" type="email" maxLength={200} required autoComplete="email" value={form.email} onChange={handleChange} className="field" />
+              </Field>
+            </div>
+            <Field label="Subject">
+              <input name="subject" maxLength={200} required value={form.subject} onChange={handleChange} className="field" />
             </Field>
-            <Field label="Email">
-              <input name="email" type="email" required autoComplete="email" value={form.email} onChange={handleChange} className="field" />
+            <Field label="Message">
+              <textarea name="message" maxLength={5000} required rows={6} value={form.message} onChange={handleChange} className="field resize-y" />
             </Field>
-          </div>
-          <Field label="Subject">
-            <input name="subject" required value={form.subject} onChange={handleChange} className="field" />
-          </Field>
-          <Field label="Message">
-            <textarea name="message" required rows={6} value={form.message} onChange={handleChange} className="field resize-y" />
-          </Field>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          </fieldset>
+          <div className="flex flex-wrap items-center gap-4 pt-5">
             <button type="submit" disabled={status.kind === "sending"} className="btn-primary disabled:opacity-60">
               {status.kind === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
               {status.kind === "sending" ? "Sending" : "Send message"}
             </button>
             <p role="status" aria-live="polite" className="text-sm">
               {status.kind === "sent" && <span className="text-accent">Thanks — your message is on its way.</span>}
-              {status.kind === "error" && <span className="text-red-600 dark:text-red-400">{status.message}</span>}
+              {status.kind === "error" && <span className="text-red-700 dark:text-red-400">{status.message}</span>}
             </p>
           </div>
         </form>

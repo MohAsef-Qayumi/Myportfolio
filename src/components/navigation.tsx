@@ -1,80 +1,73 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { ArrowUpRight, Menu, X } from "lucide-react"
 import { ThemeToggle } from "./theme-toggle"
 import { profile } from "@/data/profile"
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", id: "top" },
+  { label: "Projects", id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "About", id: "about" },
 ]
 
 export function Navigation() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState("top")
+  const trigger = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    const sections = [...links.map(({ id }) => id), "contact"].map(id => document.getElementById(id))
+    function update() {
+      const section = sections.filter(el => el && el.getBoundingClientRect().top <= window.innerHeight * 0.33).pop()
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setActive(end ? "contact" : section?.id ?? "top")
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
   }, [])
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled || open ? "border-b border-line bg-bg/85 backdrop-blur" : "border-b border-transparent"
-      }`}
-    >
-      <nav className="container flex h-16 items-center justify-between">
-        <a href="#top" className="font-mono text-sm font-medium tracking-tight">
-          {profile.shortName.toLowerCase().replace(" ", ".")}
+    <header className="site-header" onKeyDown={e => {
+      if (open && e.key === "Escape") {
+        setOpen(false)
+        trigger.current?.focus()
+      }
+    }} onBlur={e => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+    }}>
+      <nav className="container nav" aria-label="Main">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <svg aria-hidden="true" viewBox="0 0 36 26" width="37" height="27">
+            <path fill="currentColor" d="M0 25 13 1h7L7 25zm10.5 0L21 5.4 31.5 25h-7L21 18.2 17.5 25z" />
+            <circle cx="32" cy="4.5" r="3.6" fill="var(--signal)" />
+          </svg>
+          {profile.shortName}
         </a>
-
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="text-sm text-muted transition-colors hover:text-fg">
-              {link.label}
-            </a>
-          ))}
-          <a href={profile.resume} target="_blank" rel="noopener" className="text-sm text-muted transition-colors hover:text-fg">
-            Résumé
+        <div className="nav-actions">
+          <ThemeToggle />
+          <a href="#contact" className="btn-primary" onClick={() => setOpen(false)}>
+            Let’s talk <ArrowUpRight size={16} />
           </a>
-          <ThemeToggle />
-        </div>
-
-        <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="grid h-8 w-8 place-items-center rounded-md text-muted hover:text-fg"
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          <button type="button" ref={trigger} className="menu-trigger icon-button md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
+            aria-controls="nav-links" onClick={() => setOpen(!open)}>
+            {open ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
-      </nav>
-
-      {open && (
-        <div className="container pb-4 md:hidden">
-          {[...links, { label: "Résumé", href: profile.resume }].map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block border-t border-line py-3 text-sm text-muted hover:text-fg"
-            >
-              {link.label}
-            </a>
+        <div id="nav-links" className={`nav-links ${open ? "is-open" : ""}`}>
+          {links.map(({ label, id }) => (
+            <a key={id} href={`#${id}`} aria-current={id === active ? "location" : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
           ))}
         </div>
-      )}
+      </nav>
     </header>
   )
 }

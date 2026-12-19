@@ -1,10 +1,10 @@
 export const profile = {
   name: "Mohammad Asef Qayumi",
   shortName: "Asef Qayumi",
-  role: "Full-Stack Web & Mobile Developer · AI Engineer",
-  availability: "Available for remote roles & select projects",
+  role: "AI/ML Engineer & Full-Stack Developer",
+  availability: "Available for work",
   tagline:
-    "I design and ship products end to end — offline-first web apps, desktop and mobile clients, and practical AI features — from the data model to production.",
+    "I build tools that translate classical Arabic, compare machine learning models, and keep clinics running offline.",
   location: "Islamabad, Pakistan",
   hometown: "Herat, Afghanistan",
   email: "asef.qayumi0747@gmail.com",
@@ -19,49 +19,8 @@ export const profile = {
 }
 
 export const about = [
-  "I'm a software engineer and an Artificial Intelligence undergraduate at NUST, Islamabad. I started out building websites for local businesses in Herat, moved into Flutter for mobile clients, and have since worked on React frontends and Java/Spring backends with remote teams.",
-  "Most of my work sits where product and engineering meet: understanding what a user is trying to do, designing a data model that won't fight back later, and keeping the interface fast and obvious. Lately I've been focused on applying ML in practical, small-scope tools rather than demos.",
-]
-
-export type Service = {
-  title: string
-  summary: string
-  deliverables: string[]
-  stack: string[]
-}
-
-// What I can be hired for. Each maps to a kind of role or freelance engagement.
-export const services: Service[] = [
-  {
-    title: "Web applications",
-    summary: "Full-stack products from data model to deployment.",
-    deliverables: [
-      "React and Next.js frontends with accessible, responsive UI",
-      "Node.js and Express APIs, authentication and role-based access",
-      "Database design, third-party integrations and Stripe payments",
-    ],
-    stack: ["React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "Stripe"],
-  },
-  {
-    title: "Mobile & desktop apps",
-    summary: "Cross-platform clients that keep working on poor connections.",
-    deliverables: [
-      "Flutter apps for Android and iOS with Firebase",
-      "Offline-first storage and background sync",
-      "Desktop apps and browser extensions",
-    ],
-    stack: ["Flutter", "Dart", "Firebase", "Electron"],
-  },
-  {
-    title: "AI & automation",
-    summary: "Practical AI features and workflows that remove manual work.",
-    deliverables: [
-      "LLM features with validated output and provider failover",
-      "AI agents and workflow automation with n8n",
-      "Classical ML models and evaluation tooling",
-    ],
-    stack: ["LLM APIs", "n8n", "Python", "scikit-learn"],
-  },
+  "I’m Asef, a software developer from Herat, Afghanistan. I started out building websites for local businesses. These days I study artificial intelligence at NUST in Islamabad and work with clients and remote teams.",
+  "I often start with a small frustration. I want to look up an Arabic word without losing my place on the page. A receptionist needs to update a phone number while a doctor adds notes offline. Those details shaped how I built Tarjuman and Sehat.",
 ]
 
 export type Experience = {
@@ -69,7 +28,7 @@ export type Experience = {
   company: string
   location: string
   period: string
-  points: string[]
+  summary: string
   stack: string[]
 }
 
@@ -79,11 +38,7 @@ export const experience: Experience[] = [
     company: "CodeAlpha",
     location: "Remote",
     period: "Feb 2025 — Jun 2025",
-    points: [
-      "Built and maintained backend features in Java with Spring and Hibernate.",
-      "Fixed production bugs and shipped scalable improvements to existing services.",
-      "Worked in Agile sprints with daily stand-ups and code review on every change.",
-    ],
+    summary: "Maintained Java services with Spring and Hibernate, fixed production bugs and reviewed changes with a remote team.",
     stack: ["Java", "Spring", "Hibernate", "Git"],
   },
   {
@@ -91,11 +46,7 @@ export const experience: Experience[] = [
     company: "Cognifyz Technologies",
     location: "Remote",
     period: "Dec 2024 — Feb 2025",
-    points: [
-      "Built responsive interfaces with React, Next.js and Tailwind CSS.",
-      "Improved rendering performance and UX in the modules I owned.",
-      "Turned reviewer feedback into fast iterations on production UI.",
-    ],
+    summary: "Built responsive pages with React, Next.js and Tailwind CSS and improved rendering performance in the modules I maintained.",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
@@ -103,11 +54,7 @@ export const experience: Experience[] = [
     company: "Freelance",
     location: "Remote",
     period: "Sep 2023 — Jun 2024",
-    points: [
-      "Shipped cross-platform apps for clients in healthcare and productivity.",
-      "Implemented Firebase Auth, Firestore and push notifications end to end.",
-      "Built clean Material Design interfaces for Android and iOS.",
-    ],
+    summary: "Shipped healthcare and productivity apps for Android and iOS with Firebase authentication, Firestore and push notifications.",
     stack: ["Flutter", "Dart", "Firebase"],
   },
   {
@@ -115,10 +62,7 @@ export const experience: Experience[] = [
     company: "Freelance",
     location: "Herat, Afghanistan",
     period: "Feb 2020 — Jun 2022",
-    points: [
-      "Designed, built and deployed websites for local businesses.",
-      "Owned the full lifecycle: scoping, development, hosting and maintenance.",
-    ],
+    summary: "Designed and built websites for local businesses in Herat, from the first client meeting through hosting and maintenance.",
     stack: ["HTML", "CSS", "JavaScript", "WordPress"],
   },
 ]
@@ -129,57 +73,69 @@ export const education = [
     school: "National University of Sciences and Technology (NUST)",
     location: "Islamabad, Pakistan",
     period: "2024 — 2028",
-    note: "Coursework in data structures & algorithms, machine learning and AI.",
   },
 ]
 
-export type ProjectStatus = "shipped" | "in-progress"
-
-/** One app inside a project that ships several, e.g. a utility pack. */
+export const categories = ["All", "AI/ML", "Full-stack", "Desktop"] as const
+export type Category = (typeof categories)[number]
 export type ProjectApp = {
   name: string
   summary: string
   repo: string
-  /** Screenshot in /public/projects, 16:9. */
   image: string
 }
 
 export type Project = {
   title: string
+  kind: string
+  categories: Exclude<Category, "All">[]
+  cover?: "translator" | "marketplace" | "models" | "clinic"
   summary: string
   problem: string
   highlights: string[]
   stack: string[]
-  status: ProjectStatus
   year: string
   repo?: string
   live?: string
-  /** Shown as a small label, e.g. for work built for a client. */
-  label?: string
   /** Screenshots in /public/projects. */
   images?: { web?: string; mobile?: string[] }
   /** Shown as a gallery of cards, each linking to its own source. */
   apps?: ProjectApp[]
 }
 
-// Ordered by relevance. Add `repo` / `live` links as soon as they are public.
+// Projects with a cover appear in the main grid. Others appear in the project list.
 export const projects: Project[] = [
   {
-    title: "AsanBazar — Classifieds Marketplace",
-    summary: "Afghanistan's free online marketplace for buying, selling, jobs and services, on the web and as a mobile app.",
-    problem:
-      "People across Afghanistan had no simple, local-language place to post and find listings by province and district.",
+    title: "Tarjuman",
+    kind: "AI translation",
+    categories: ["AI/ML", "Desktop"],
+    cover: "translator",
+    summary: "Read classical Arabic in six languages, with translations and word roots alongside the original text.",
+    problem: "A general translator can miss the technical meaning of a word in classical Arabic. Switching tabs also breaks the flow of reading.",
     highlights: [
-      "Listings across 14 categories with province, district and subcategory filters",
-      "Featured listings, favourites, user accounts and a post-listing flow",
-      "Multilingual interface with right-to-left support",
-      "Installable web app with push notifications",
-      "Mobile app with dark mode in English, Dari and Pashto (store release pending)",
+      "Glossary entries for hadith, fiqh and usul guide the language model. A schema checks the structure of each response.",
+      "The browser extension and Electron app share the same translation logic. Readers can select an entire passage or look up one word.",
+      "The app caches translations and switches providers when a rate limit blocks a request.",
     ],
-    stack: ["React", "Vite", "Supabase", "i18next", "Cloudflare"],
-    status: "shipped",
+    stack: ["TypeScript", "Next.js", "LLM APIs", "Electron", "Playwright"],
     year: "2026",
-    label: "Client project",
+    repo: "https://github.com/MohAsef-Qayumi/Tarjuman",
+    live: "https://tarjuman-xi.vercel.app",
+  },
+  {
+    title: "AsanBazar",
+    kind: "Client marketplace",
+    categories: ["Full-stack"],
+    cover: "marketplace",
+    summary: "A multilingual classifieds marketplace for Afghanistan, with local search by province and district.",
+    problem: "Buyers need to find listings close to home, and sellers need to post them in a language their neighbors read.",
+    highlights: [
+      "Buyers can filter 14 categories by province, district and subcategory, then save listings to their account.",
+      "The interface supports English, Dari and Pashto, with right-to-left layouts for both local languages.",
+      "The installable web app supports push notifications. The mobile interface also supports dark mode.",
+    ],
+    stack: ["React", "Supabase", "Vite", "i18next", "Cloudflare"],
+    year: "2026",
     live: "https://asanbazar.net",
     images: {
       web: "/projects/asanbazar-web.jpg",
@@ -187,43 +143,72 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Tarjuman — Classical Arabic Translator",
-    summary: "Translate passages from Shamela and other Islamic libraries while you read, in the browser or over any desktop app.",
-    problem:
-      "Readers who aren't fluent in Arabic can't use classical Islamic libraries, and general translators mangle hadith and fiqh terminology.",
+    title: "CardioSense",
+    kind: "Machine learning",
+    categories: ["AI/ML", "Full-stack"],
+    cover: "models",
+    summary: "An experimental dashboard comparing five heart disease classifiers on an evaluation set of 13,722 records.",
+    problem: "Two classifiers can have nearly identical accuracy and still miss different numbers of positive cases. I wanted to see that trade-off directly.",
     highlights: [
-      "Glossary-aware prompts for hadith, fiqh and usul; schema-validated model output",
-      "Provider chain with per-provider cooldowns and Retry-After handling, stacking free tiers",
-      "Browser extension in a shadow DOM with a paragraph picker and tap-a-word root lookup",
-      "Electron app with a non-focusing floating bubble and global shortcut that reads any app's selection",
-      "Monorepo with shared core and UI packages; end-to-end tests drive the real extension and desktop app",
+      "The dashboard displays accuracy, precision, recall and ROC AUC for calibrated tree models and two ensembles.",
+      "At roughly 72% precision, soft voting missed 60 fewer positives than XGBoost, with 23 additional false positives.",
+      "The React interface reads metrics from a FastAPI endpoint and can fall back to a saved evaluation file.",
     ],
-    stack: ["TypeScript", "Next.js", "Electron", "Chrome Extensions", "LLM APIs", "Playwright"],
-    status: "shipped",
+    stack: ["React", "TypeScript", "FastAPI", "XGBoost", "LightGBM"],
     year: "2026",
-    repo: "https://github.com/MohAsef-Qayumi/Tarjuman",
-    live: "https://tarjuman-xi.vercel.app",
+    repo: "https://github.com/MohAsef-Qayumi/Cardiosense",
   },
   {
-    title: "Sehat — Offline-first Clinic Records",
-    summary: "Patient records, visits, prescriptions and a daily queue for small clinics — fully usable without internet.",
-    problem:
-      "Clinics in Afghanistan and Pakistan lose records to paper and to web apps that stop working when the internet or power drops.",
+    title: "Sehat",
+    kind: "Offline-first web app",
+    categories: ["Full-stack"],
+    cover: "clinic",
+    summary: "Patient records and a daily queue that clinic staff can use offline and sync across devices when service returns.",
+    problem: "An internet outage shouldn’t keep a receptionist from registering a patient or a doctor from writing a prescription.",
     highlights: [
-      "Local-first: every screen reads and writes IndexedDB, then syncs in the background",
-      "Field-level conflict resolution with hybrid logical clocks — concurrent offline edits both survive",
-      "Ordered sync cursor in Postgres using advisory locks, so no change is ever skipped",
-      "Installable PWA that opens and navigates offline; English, Dari and Pashto with RTL",
-      "Tested with simulated offline devices syncing through the real server code",
+      "Each screen reads and writes to IndexedDB. A background process syncs local changes to PostgreSQL.",
+      "Field-level timestamps let a change to an address on one device and a new phone number on another survive the same sync.",
+      "Tests simulate disconnected devices and run their changes through the server’s merge logic.",
     ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Dexie", "Vitest"],
-    status: "shipped",
+    stack: ["Next.js", "PostgreSQL", "IndexedDB", "Drizzle", "Vitest"],
     year: "2026",
-    repo: "https://github.com/MohAsef-Qayumi/sehat",
-    live: "https://sehat-git-main-mohammad-asefs-projects.vercel.app",
+    repo: "https://github.com/MohAsef-Qayumi/Sehat",
+    live: "https://sehat-phi.vercel.app",
   },
   {
-    title: "PC Helper Pack — Four Small Windows Apps",
+    title: "Model Bench",
+    kind: "ML evaluation",
+    categories: ["AI/ML"],
+    summary: "A Streamlit workspace for exploring classification and regression on tabular data.",
+    problem: "I wanted to experiment with preprocessing, feature selection and model settings without rewriting the same training script.",
+    highlights: [
+      "Load a CSV or Excel file, select input features and choose a target column.",
+      "Adjust the train/test split and model parameters from the sidebar.",
+      "Inspect prediction errors with a confusion matrix or an actual versus predicted scatter plot.",
+    ],
+    stack: ["Python", "scikit-learn", "Streamlit", "pandas", "seaborn"],
+    year: "2025",
+    repo: "https://github.com/MohAsef-Qayumi/ML_Evaluation",
+  },
+  {
+    title: "Posting Agent",
+    kind: "AI automation",
+    categories: ["AI/ML"],
+    summary: "A publishing workflow that drafts social posts with Claude and waits for approval in Telegram.",
+    problem: "Preparing posts for four different platforms takes time. I wanted to automate the formatting while keeping editorial control.",
+    highlights: [
+      "A scheduled Python job generates structured drafts and renders carousel slides in headless Chromium.",
+      "A Telegram preview lets the editor approve, regenerate or reject a draft and request Dari or Pashto copy.",
+      "A Cloudflare Worker relays decisions to GitHub Actions for publishing through platform APIs.",
+    ],
+    stack: ["Python", "Claude", "GitHub Actions", "Cloudflare Workers"],
+    year: "2026",
+    repo: "https://github.com/MohAsef-Qayumi/posting-agent",
+  },
+  {
+    title: "PC Helper Pack",
+    kind: "Windows utilities",
+    categories: ["Desktop"],
     summary: "A translator, a Spotlight-style search, sticky notes and a system monitor that stay out of the way until you need them.",
     problem:
       "Everyday PC helpers are often heavy, need installing, or pull you out of the book, movie or work you're in.",
@@ -235,9 +220,7 @@ export const projects: Project[] = [
       "Glass Notes and Pulse: desktop stickies with habit streaks, and live CPU, RAM, disk and network",
     ],
     stack: ["C#", ".NET Framework", "WPF", "Windows Forms", "Win32 API", "Windows OCR"],
-    status: "shipped",
     year: "2026",
-    label: "Desktop suite",
     apps: [
       {
         name: "Linguix",
@@ -267,6 +250,9 @@ export const projects: Project[] = [
   },
   {
     title: "Bookstore Commerce",
+    kind: "E-commerce",
+    categories: ["Full-stack"],
+    repo: "https://github.com/MohAsef-Qayumi/Book-Store-Full-stack-app",
     summary: "Full-stack e-commerce platform for an online bookstore.",
     problem:
       "Small sellers need a storefront and a back office that don't require two separate tools.",
@@ -277,11 +263,13 @@ export const projects: Project[] = [
       "Search and filtering with responsive, mobile-first UI",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    status: "shipped",
     year: "2025",
   },
   {
-    title: "Ledger — Personal Finance Tracker",
+    title: "Ledger",
+    kind: "Personal finance",
+    categories: ["Full-stack"],
+    repo: "https://github.com/MohAsef-Qayumi/Personal-finance-web-app",
     summary: "Track income, expenses and savings, and see where money actually goes.",
     problem:
       "Spreadsheets make it easy to log transactions but hard to see trends over time.",
@@ -291,32 +279,15 @@ export const projects: Project[] = [
       "Responsive layout for quick logging on mobile",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB"],
-    status: "shipped",
     year: "2025",
-  },
-  {
-    title: "Model Bench",
-    summary: "Interactive app for training and comparing classification models.",
-    problem:
-      "Students learning ML spend more time on boilerplate than on understanding model behaviour.",
-    highlights: [
-      "Upload a dataset, preprocess and pick features in the browser",
-      "Train Logistic Regression, Decision Tree, SVM and Random Forest side by side",
-      "Accuracy, precision, recall, F1 and confusion matrices per model",
-      "Export trained models with joblib",
-    ],
-    stack: ["Python", "Streamlit", "scikit-learn", "pandas", "seaborn"],
-    status: "shipped",
-    year: "2024",
   },
 ]
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "Dart", "SQL", "C++"] },
-  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "HTML & CSS"] },
-  { group: "Backend", items: ["Node.js", "Express", "Spring", "Hibernate", "REST APIs", "Stripe"] },
-  { group: "Data", items: ["MongoDB", "PostgreSQL", "Firebase / Firestore"] },
-  { group: "Mobile", items: ["Flutter", "Firebase Auth", "Push notifications"] },
-  { group: "AI & ML", items: ["LLM APIs", "n8n", "scikit-learn", "pandas", "Streamlit", "TensorFlow"] },
-  { group: "Tooling", items: ["Git", "GitHub Actions", "AWS", "Vercel", "Postman", "Figma"] },
+  { group: "AI & ML", items: ["Python", "scikit-learn", "pandas", "Streamlit", "LLM APIs", "n8n"] },
+  { group: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "Java", "Spring", "REST APIs", "Stripe"] },
+  { group: "Data", items: ["PostgreSQL", "MongoDB", "Supabase", "Firestore", "IndexedDB"] },
+  { group: "Mobile & desktop", items: ["Flutter", "Dart", "Electron", "C#", "WPF"] },
+  { group: "Delivery & testing", items: ["GitHub Actions", "Vercel", "AWS", "Playwright", "Vitest"] },
 ]

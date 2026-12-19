@@ -6,8 +6,8 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: { DEFAULT: "1.25rem", sm: "2rem" },
-      screens: { lg: "1080px" },
+      padding: "1.25rem",
+      screens: { lg: "1264px" },
     },
     extend: {
       colors: {
@@ -19,8 +19,8 @@ const config: Config = {
         accent: "rgb(var(--accent) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
       letterSpacing: {
         tightest: "-0.04em",
