@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { Section } from "@/components/section"
-import { projects, profile, type Project } from "@/data/profile"
+import { projects, profile, type Project, type ProjectApp } from "@/data/profile"
 
 export function Projects() {
   return (
@@ -108,6 +108,49 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           ))}
         </ul>
       </div>
+
+      {project.apps && <AppGallery title={project.title} apps={project.apps} />}
     </li>
+  )
+}
+
+function AppGallery({ title, apps }: { title: string; apps: ProjectApp[] }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-2" aria-label={`Apps in ${title}`}>
+      {apps.map((app) => (
+        <li key={app.name}>
+          <a
+            href={app.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-accent"
+          >
+            <div className="overflow-hidden border-b border-line">
+              <Image
+                src={app.image}
+                alt={`${app.name} window`}
+                width={1440}
+                height={810}
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 90vw"
+                className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            </div>
+            <div className="flex items-start justify-between gap-3 px-4 py-3">
+              <div>
+                <h4 className="text-sm font-medium">{app.name}</h4>
+                <p className="mt-0.5 text-sm text-muted">{app.summary}</p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium group-hover:text-accent">
+                Source
+                <ArrowUpRight
+                  aria-hidden
+                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }

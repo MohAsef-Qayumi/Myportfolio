@@ -135,6 +135,15 @@ export const education = [
 
 export type ProjectStatus = "shipped" | "in-progress"
 
+/** One app inside a project that ships several, e.g. a utility pack. */
+export type ProjectApp = {
+  name: string
+  summary: string
+  repo: string
+  /** Screenshot in /public/projects, 16:9. */
+  image: string
+}
+
 export type Project = {
   title: string
   summary: string
@@ -149,6 +158,8 @@ export type Project = {
   label?: string
   /** Screenshots in /public/projects. */
   images?: { web?: string; mobile?: string[] }
+  /** Shown as a gallery of cards, each linking to its own source. */
+  apps?: ProjectApp[]
 }
 
 // Ordered by relevance. Add `repo` / `live` links as soon as they are public.
