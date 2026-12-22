@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { Section } from "@/components/section"
 import { profile } from "@/data/profile"
 
@@ -42,17 +42,17 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" title="Let’s talk">
+    <Section id="contact" title="Contact" className="bg-surface">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="max-w-md text-2xl font-medium leading-snug tracking-tight sm:text-3xl">I’m open to remote roles and freelance projects.</p>
+          <p className="max-w-md text-xl font-medium leading-snug sm:text-2xl">I’m open to remote roles and freelance projects.</p>
           <p className="mt-4 max-w-md leading-relaxed text-muted">
             Tell me what you’re working on and where you could use help. I usually reply within a day.
           </p>
 
-          <dl className="mt-10 space-y-5 text-sm">
+          <dl className="mt-10 space-y-5 text-[15px]">
             <div>
-              <dt className="eyebrow mb-1">Email</dt>
+              <dt className="mb-1 text-muted">Email</dt>
               <dd>
                 <a href={`mailto:${profile.email}`} className="link">
                   {profile.email}
@@ -60,7 +60,7 @@ export function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow mb-1">Phone</dt>
+              <dt className="mb-1 text-muted">Phone</dt>
               <dd>
                 <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="link">
                   {profile.phone}
@@ -68,21 +68,21 @@ export function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow mb-1">Location</dt>
+              <dt className="mb-1 text-muted">Location</dt>
               <dd>
-                {profile.location} <span className="text-muted">· from {profile.hometown}</span>
+                {profile.location}
               </dd>
             </div>
             <div>
-              <dt className="eyebrow mb-1">Elsewhere</dt>
+              <dt className="mb-1 text-muted">Elsewhere</dt>
               <dd className="flex gap-5">
                 {[
                   { label: "GitHub", href: profile.socials.github },
                   { label: "LinkedIn", href: profile.socials.linkedin },
                   { label: "X", href: profile.socials.x },
                 ].map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
-                    {s.label} <ArrowUpRight className="h-3.5 w-3.5" />
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link">
+                    {s.label}
                   </a>
                 ))}
               </dd>
@@ -113,7 +113,7 @@ export function Contact() {
               {status.kind === "sending" ? "Sending" : "Send message"}
             </button>
             <p role="status" aria-live="polite" className="text-sm">
-              {status.kind === "sent" && <span className="text-accent">Thanks — your message is on its way.</span>}
+              {status.kind === "sent" && <span className="text-accent">Message sent. I’ll reply by email.</span>}
               {status.kind === "error" && <span className="text-red-700 dark:text-red-400">{status.message}</span>}
             </p>
           </div>
@@ -126,7 +126,7 @@ export function Contact() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium text-muted">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium">{label}</span>
       {children}
     </label>
   )

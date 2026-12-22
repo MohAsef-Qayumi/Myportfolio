@@ -1,0 +1,57 @@
+/* One A4 page. The sheet keeps its own light palette in both themes because it is made for print. */
+@page { size: A4; margin: 0; }
+
+.cv-desk { min-height: 100vh; padding: 32px 0; background: rgb(var(--surface)); overflow-x: auto; }
+.cv {
+  --ink: #121833;
+  --soft: #4f5876;
+  --lapis: #1b2c80;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  display: grid;
+  grid-template: auto 1fr / 1fr 63mm;
+  background: #fff;
+  color: var(--ink);
+  font-size: 9.1pt;
+  line-height: 1.42;
+  word-spacing: .05em;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.cv header {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 51mm;
+  align-items: end;
+  padding: 11mm 0 9mm 13mm;
+  background: var(--lapis);
+  color: #fff;
+}
+.cv h1 { font-size: 25pt; font-weight: 660; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.08; }
+.cv header p { margin-top: 2mm; font-size: 10.8pt; color: #cfe9f0; }
+.cv address { display: grid; gap: .8mm; font-style: normal; font-size: 9pt; }
+.cv-main { padding: 8mm 9mm 8mm 13mm; }
+.cv aside { padding: 8mm 9mm 8mm 6mm; background: #f1f4fa; }
+.cv-summary { font-size: 10pt; line-height: 1.48; }
+.cv section { margin-top: 5.5mm; }
+.cv aside section:first-child { margin-top: 0; }
+.cv h2 { margin-bottom: 2.4mm; font-size: 12.5pt; font-weight: 660; font-stretch: 112%; letter-spacing: -.01em; line-height: 1.2; color: var(--lapis); }
+.cv h3 { font-size: 10pt; font-weight: 650; line-height: 1.35; }
+.cv-item { break-inside: avoid; }
+.cv-item + .cv-item { margin-top: 2.9mm; }
+.cv-item h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+.cv-item h3 time, .cv-item h3 a { font-size: 8.6pt; font-weight: 450; color: var(--soft); white-space: nowrap; }
+.cv-item h3 a { color: #2542b8; }
+.cv-sub { color: #2542b8; font-weight: 500; }
+.cv h3 .cv-sub { margin-left: 1.5mm; }
+.cv-stack { color: var(--soft); }
+.cv-side + .cv-side { margin-top: 2.6mm; }
+.cv aside { font-size: 8.9pt; }
+.cv aside h3 { font-size: 9.3pt; }
+.cv aside a { color: #2542b8; overflow-wrap: anywhere; }
+
+@media print {
+  .cv-desk { min-height: 0; padding: 0; overflow: visible; background: none; }
+  .cv { min-height: 0; height: 296.8mm; }
+}

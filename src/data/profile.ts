@@ -4,8 +4,9 @@ export const profile = {
   role: "AI/ML Engineer & Full-Stack Developer",
   specialty: "AI/ML Engineer & Full-Stack Web and Mobile Developer",
   availability: "Available for work",
+  headline: "I build AI tools, web platforms and mobile apps.",
   tagline:
-    "I build web and mobile apps with React, Next.js and Flutter. My AI tools help readers translate classical Arabic and developers compare machine learning models.",
+    "I work with React, Next.js, Flutter and Python. Recent work includes a marketplace for Afghanistan, a translator for classical Arabic and a dashboard for comparing heart disease models.",
   location: "Islamabad, Pakistan",
   hometown: "Herat, Afghanistan",
   email: "asef.qayumi0747@gmail.com",
@@ -23,15 +24,18 @@ export const about = {
   intro: "I’m Asef, an AI/ML engineer and full-stack developer based in Islamabad. I work with clients and remote teams to take products from database design to launch.",
   work: [
     {
-      label: "AI & machine learning",
+      label: "AI and machine learning",
+      tools: "Python, scikit-learn, XGBoost, LLM APIs, n8n",
       detail: "Tarjuman translates classical Arabic into six languages. For CardioSense, I compared five classifiers on 13,722 records to see which missed the fewest positive cases.",
     },
     {
       label: "Full-stack web",
+      tools: "TypeScript, React, Next.js, Node.js, PostgreSQL",
       detail: "For AsanBazar, I built a marketplace where people can search by province and district in English, Dari or Pashto.",
     },
     {
-      label: "Mobile",
+      label: "Mobile apps",
+      tools: "Flutter, Dart, Firebase, Android, iOS",
       detail: "I’ve delivered Android and iOS apps for healthcare and productivity clients using Flutter, Firebase Authentication, Firestore and push notifications.",
     },
   ],
@@ -48,10 +52,18 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    role: "Full-Stack Developer",
+    company: "Freelance",
+    location: "Remote",
+    period: "Jun 2025 to present",
+    summary: "Built AsanBazar for a client: a web and mobile marketplace in English, Dari and Pashto. Level 1 seller on Fiverr.",
+    stack: ["React", "Supabase", "Vite", "Cloudflare"],
+  },
+  {
     role: "Java Developer",
     company: "CodeAlpha",
     location: "Remote",
-    period: "Feb 2025 — Jun 2025",
+    period: "Feb 2025 to Jun 2025",
     summary: "Maintained Java services with Spring and Hibernate, fixed production bugs and reviewed changes with a remote team.",
     stack: ["Java", "Spring", "Hibernate", "Git"],
   },
@@ -59,7 +71,7 @@ export const experience: Experience[] = [
     role: "Frontend Developer",
     company: "Cognifyz Technologies",
     location: "Remote",
-    period: "Dec 2024 — Feb 2025",
+    period: "Dec 2024 to Feb 2025",
     summary: "Built responsive pages with React, Next.js and Tailwind CSS and improved rendering performance in the modules I maintained.",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
   },
@@ -67,7 +79,7 @@ export const experience: Experience[] = [
     role: "Flutter Developer",
     company: "Freelance",
     location: "Remote",
-    period: "Sep 2023 — Jun 2024",
+    period: "Sep 2023 to Jun 2024",
     summary: "Shipped healthcare and productivity apps for Android and iOS with Firebase authentication, Firestore and push notifications.",
     stack: ["Flutter", "Dart", "Firebase"],
   },
@@ -75,7 +87,7 @@ export const experience: Experience[] = [
     role: "Web Developer",
     company: "Freelance",
     location: "Herat, Afghanistan",
-    period: "Feb 2020 — Jun 2022",
+    period: "Feb 2020 to Jun 2022",
     summary: "Designed and built websites for local businesses in Herat, from the first client meeting through hosting and maintenance.",
     stack: ["HTML", "CSS", "JavaScript", "WordPress"],
   },
@@ -94,7 +106,8 @@ export type Project = {
   title: string
   kind: string
   categories: Exclude<Category, "All">[]
-  cover?: "translator" | "marketplace" | "models" | "clinic"
+  /** Featured projects appear as full rows with a screenshot. */
+  featured?: boolean
   summary: string
   problem: string
   highlights: string[]
@@ -108,13 +121,13 @@ export type Project = {
   apps?: ProjectApp[]
 }
 
-// Projects with a cover appear in the main grid. Others appear in the project list.
+// Featured projects appear as rows with a screenshot. Others appear in the project list.
 export const projects: Project[] = [
   {
     title: "Tarjuman",
     kind: "AI translation",
     categories: ["AI/ML", "Desktop"],
-    cover: "translator",
+    featured: true,
     summary: "Read classical Arabic in six languages, with translations and word roots alongside the original text.",
     problem: "A general translator can miss the technical meaning of a word in classical Arabic. Switching tabs also breaks the flow of reading.",
     highlights: [
@@ -123,6 +136,7 @@ export const projects: Project[] = [
       "The app caches translations and switches providers when a rate limit blocks a request.",
     ],
     stack: ["TypeScript", "Next.js", "LLM APIs", "Electron", "Playwright"],
+    images: { web: "/projects/tarjuman.jpg" },
     year: "2026",
     repo: "https://github.com/MohAsef-Qayumi/Tarjuman",
     live: "https://tarjuman-xi.vercel.app",
@@ -131,7 +145,7 @@ export const projects: Project[] = [
     title: "AsanBazar",
     kind: "Client marketplace",
     categories: ["Full-stack", "Mobile"],
-    cover: "marketplace",
+    featured: true,
     summary: "A web and mobile marketplace for Afghanistan with local listings in English, Dari and Pashto.",
     problem: "Buyers need to find listings close to home, and sellers need to post them in a language their neighbors read.",
     highlights: [
@@ -151,7 +165,7 @@ export const projects: Project[] = [
     title: "CardioSense",
     kind: "Machine learning",
     categories: ["AI/ML", "Full-stack"],
-    cover: "models",
+    featured: true,
     summary: "An experimental dashboard comparing five heart disease classifiers on an evaluation set of 13,722 records.",
     problem: "Two classifiers can have nearly identical accuracy and still miss different numbers of positive cases. I wanted to see that trade-off directly.",
     highlights: [
@@ -160,6 +174,7 @@ export const projects: Project[] = [
       "The React interface reads metrics from a FastAPI endpoint and can fall back to a saved evaluation file.",
     ],
     stack: ["React", "TypeScript", "FastAPI", "XGBoost", "LightGBM"],
+    images: { web: "/projects/cardiosense.jpg" },
     year: "2026",
     repo: "https://github.com/MohAsef-Qayumi/Cardiosense",
   },
@@ -167,7 +182,7 @@ export const projects: Project[] = [
     title: "Sehat",
     kind: "Offline-first web app",
     categories: ["Full-stack"],
-    cover: "clinic",
+    featured: true,
     summary: "Patient records and a daily queue that clinic staff can use offline and sync across devices when service returns.",
     problem: "An internet outage shouldn’t keep a receptionist from registering a patient or a doctor from writing a prescription.",
     highlights: [
@@ -176,6 +191,7 @@ export const projects: Project[] = [
       "Tests simulate disconnected devices and run their changes through the server’s merge logic.",
     ],
     stack: ["Next.js", "PostgreSQL", "IndexedDB", "Drizzle", "Vitest"],
+    images: { web: "/projects/sehat.jpg" },
     year: "2026",
     repo: "https://github.com/MohAsef-Qayumi/Sehat",
     live: "https://sehat-phi.vercel.app",

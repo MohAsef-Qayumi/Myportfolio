@@ -14,13 +14,11 @@ Run `npm run lint` and `npm run build` before publishing. Use `npm start` to pre
 ## Updating the portfolio
 
 - Edit the introduction, profile links, work history, education, projects and skills in [src/data/profile.ts](src/data/profile.ts).
-- Add a project to `projects` with one or more categories. Include `repo` or `live` for public links. Projects without a `cover` appear under More projects.
-- For a featured project, add a cover type to `Project` and a matching design in [project-art.tsx](src/components/project-art.tsx). The component uses static class names so Tailwind includes them in production.
+- Add a project to `projects` with one or more categories. Include `repo` or `live` for public links. Set `featured: true` and add a 16:10 screenshot under `images.web` to show it as a full row. Other projects appear under More projects.
 - For a suite of apps, populate `apps` with names, summaries, source links and 16:9 screenshots in `public/projects`.
-- [CardioSense comparisons](src/components/model-comparison.tsx) use the linked evaluation snapshot. Update the counts, denominators and source together when changing the evaluation set.
-- The résumé lives in `public/resume.pdf`. The social preview is `public/preview.png` (1200 × 630).
-
-The canvas in [point-cloud.tsx](src/components/point-cloud.tsx) draws a draggable trefoil knot. Rotation pauses offscreen and starts paused for visitors who prefer reduced motion.
+- [CardioSense results](src/data/cardiosense.ts), shown in the hero and the case study, use the linked evaluation snapshot. Update the counts, denominators and source together when changing the evaluation set.
+- Edit the CV in [src/data/resume.ts](src/data/resume.ts) and check it at `/resume`. With the site running, `npm run resume` prints it to `public/resume.pdf`. It must fit one A4 page.
+- The social preview is `public/preview.png` (1200 × 630).
 
 ## Contact form
 
