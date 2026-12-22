@@ -6,10 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src --max-warnings=0"
+    "lint": "eslint src --max-warnings=0",
+    "resume": "node scripts/resume.mjs"
   },
   "dependencies": {
-    "geist": "^1.10.0",
     "lucide-react": "^0.525.0",
     "next": "^16.1.6",
     "react": "^19.0.0",

@@ -7,7 +7,7 @@ const config: Config = {
     container: {
       center: true,
       padding: "1.25rem",
-      screens: { lg: "1264px" },
+      screens: { lg: "1240px" },
     },
     extend: {
       colors: {
@@ -16,14 +16,12 @@ const config: Config = {
         fg: "rgb(var(--fg) / <alpha-value>)",
         muted: "rgb(var(--muted) / <alpha-value>)",
         line: "rgb(var(--line) / <alpha-value>)",
+        lapis: "rgb(var(--lapis) / <alpha-value>)",
+        tile: "rgb(var(--tile) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
-      },
-      letterSpacing: {
-        tightest: "-0.04em",
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
     },
   },

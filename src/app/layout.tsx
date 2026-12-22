@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next"
-import { GeistSans } from "geist/font/sans"
-import { GeistMono } from "geist/font/mono"
+import localFont from "next/font/local"
 import "./globals.css"
 import { ThemeProvider, themeScript } from "@/components/theme-provider"
 import { profile, projects } from "@/data/profile"
 
-const title = `${profile.name} — ${profile.specialty}`
+const archivo = localFont({
+  src: "../fonts/archivo.woff2",
+  weight: "100 900",
+  variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+})
+
+const title = `${profile.name}, ${profile.specialty}`
 const description =
   "Mohammad Asef Qayumi builds AI translation tools, machine learning dashboards, full-stack web applications and Flutter apps for Android and iOS."
 const url = "https://www.mohammadasef.tech"
@@ -48,14 +54,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+    { media: "(prefers-color-scheme: light)", color: "#1b2c80" },
+    { media: "(prefers-color-scheme: dark)", color: "#17256b" },
   ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={archivo.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }} />
